@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zenvps"
+version = "1.0.0"
+description = "A hardened Discord bot for managing Docker-based VPS containers."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "ZentrixDev" }]
+dependencies = [
+    "discord.py>=2.3.0",
+    "docker>=6.0.0",
+    "python-dotenv>=1.0.0",
+    "aiohttp>=3.8.0",
+    "psutil>=5.9.0",
+    "colorama>=0.4.6",
+]
+
+[project.scripts]
+zenvps = "zenvps.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"zenvps" = ["py.typed"]
